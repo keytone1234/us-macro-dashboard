@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Macro Dashboard for Personal Investors</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s7: #6250d6;
+    --rec: rgba(137,135,129,0.14);
+    --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b;
+    --chip: #f0efec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
+      --rec: rgba(137,135,129,0.16);
+      --chip: #262624;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header .q { color: var(--ink-2); margin: 0 0 18px; max-width: 760px; }
+  .stamps { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--ink-2); }
+  .stamps b { color: var(--ink); font-weight: 600; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 12px 0;
+             margin: 18px 0 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+             border-bottom: 1px solid var(--border); }
+  .toolbar span { font-size: 13px; color: var(--ink-2); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: var(--surface);
+                color: var(--ink-2); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .toolbar .legend-note { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 10px; background: var(--rec); border: 1px solid var(--axis); border-radius: 2px; }
+
+  section.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+                 padding: 22px 22px 16px; margin: 18px 0; }
+  .card h2 { font-size: 19px; margin: 0 0 2px; letter-spacing: -0.005em; }
+  .card .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+  .card .lede { color: var(--ink-2); margin: 4px 0 12px; max-width: 820px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .chart-title { font-size: 13px; font-weight: 600; margin: 6px 0 0; }
+  .chart-sub { font-size: 12px; color: var(--muted); margin: 0; }
+  .chart { width: 100%; height: 300px; }
+  .note { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+  details { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  a { color: var(--s1); }
+
+  /* Regime panel */
+  .regime { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 860px) { .regime { grid-template-columns: 1fr; } }
+  .tile { background: var(--chip); border-radius: 12px; padding: 16px 18px; }
+  .tile .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tile .big { font-size: 30px; font-weight: 650; line-height: 1.15; margin: 6px 0 4px; }
+  .tile .mid { font-size: 22px; font-weight: 650; margin: 6px 0 4px; display: flex; align-items: center; gap: 8px; }
+  .tile p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+  .tile ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; font-size: 11.5px; }
+  .quad div { padding: 6px 8px; border-radius: 6px; color: var(--muted); border: 1px solid var(--border); }
+  .quad div.on { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 16px; }
+  @media (max-width: 960px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .stat .v { font-size: 22px; font-weight: 650; }
+  .stat .k { font-size: 12px; color: var(--ink-2); }
+  .stat .d { font-size: 11px; color: var(--muted); }
+  .disclaimer { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+  footer { font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>US Macro Dashboard for Personal Investors</h1>
+    <p class="q">Guiding question: <b>What is inflation doing to my purchasing power, and what are rates, housing, jobs and growth signaling about the investing environment?</b></p>
+    <div class="stamps">
+      <div>Last successful refresh: <b id="refreshed"></b></div>
+      <div>Refresh schedule: twice daily, 14:00 and 23:00 UTC (GitHub Actions)</div>
+      <div>Sample: January 2000 to latest</div>
+    </div>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="Time range">
+    <span>Time range</span>
+    <div class="seg" id="range">
+      <button data-years="0" aria-pressed="true">Since 2000</button>
+      <button data-years="10" aria-pressed="false">10Y</button>
+      <button data-years="5" aria-pressed="false">5Y</button>
+    </div>
+    <span class="legend-note"><i class="swatch"></i> Shaded = NBER recession</span>
+  </div>
+
+  <!-- REGIME -->
+  <section class="card" id="regime-card">
+    <p class="kicker">Summary</p>
+    <h2>Economic regime</h2>
+    <p class="lede">Two questions: is growth slowing, and is inflation rising? The answers place the economy in one of four regimes. It updates automatically, using the rules listed below.</p>
+    <div class="regime">
+      <div class="tile">
+        <div class="lbl">Current regime</div>
+        <div class="big" id="quad-name"></div>
+        <p id="quad-desc"></p>
+        <div class="quad" id="quad-grid"></div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Inflation</div>
+        <div class="mid"><span class="status-dot" id="infl-dot"></span><span id="infl-dir"></span></div>
+        <p id="infl-text"></p>
+      </div>
+      <div class="tile">
+        <div class="lbl">Growth</div>
+        <div class="mid"><span class="status-dot" id="grow-dot"></span><span id="grow-dir"></span></div>
+        <p id="grow-text"></p>
+        <ul id="grow-signals"></ul>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <details>
+      <summary>Classification rules</summary>
+      <table>
+        <tr><th>Dimension</th><th>Rule</th></tr>
+        <tr><td>Inflation</td><td><b>Rising</b> if core CPI year-over-year change is more than 0.1 pp above its level 6 months ago; <b>Falling</b> if more than 0.1 pp below; otherwise <b>Flat</b>. A Flat reading counts as "firm" (inflation up) when core CPI is above 2.5%. CPI typically runs a few tenths above the PCE measure the Fed targets at 2%.</td></tr>
+        <tr><td>Growth</td><td><b>Slowing</b> if the Sahm-style unemployment gap is at least 0.50 pp, or if at least two of these hold: (a) gap ≥ 0.30 pp; (b) real GDP per capita grew less than 1.0% over the past year; (c) the 10y–2y curve is inverted now, or has turned positive after an inversion within the past 2 years. Otherwise <b>Steady</b>. Gap = 3-month average U-3 minus the lowest 3-month average of the prior 12 months.</td></tr>
+        <tr><td>Regime</td><td>Steady + cooling = Goldilocks · Steady + firm/rising = Overheating · Slowing + firm/rising = Stagflation risk · Slowing + cooling = Disinflationary slowdown.</td></tr>
+      </table>
+    </details>
+    <p class="disclaimer">Educational class project, not investment advice. The regime label is a simple rules-based summary of public data. Personal investment decisions depend on your time horizon, risk tolerance, taxes and goals. Consult a licensed advisor.</p>
+  </section>
+
+  <!-- INFLATION -->
+  <section class="card" data-chart="inflation">
+    <p class="kicker">1 · Purchasing power</p>
+    <h2>Consumer price inflation</h2>
+    <p class="lede" id="lede-inflation"></p>
+    <p class="chart-title">CPI-U, headline vs. core (excludes food and energy)</p>
+    <p class="chart-sub">Percent change from 12 months earlier, not seasonally adjusted</p>
+    <div class="chart" id="c-inflation"></div>
+    <p class="note"><b>Transformation:</b> 12-month % change = (index<sub>t</sub> / index<sub>t−12</sub> − 1) × 100, computed from NSA indexes, the same method BLS uses for its official 12-month change. Dotted line: 2% reference. <b>Data gap:</b> BLS did not collect October 2025 CPI because of the federal government shutdown. That month is blank, and so is the 12-month change for October 2026, which would need it as the base. The gap is shown rather than filled in.</p>
+  </section>
+
+  <!-- MEDICAL -->
+  <section class="card" data-chart="medical">
+    <p class="kicker">2 · Unavoidable costs</p>
+    <h2>Healthcare inflation</h2>
+    <p class="lede" id="lede-medical"></p>
+    <p class="chart-title">CPI-U medical care vs. all items</p>
+    <p class="chart-sub">Percent change from 12 months earlier, not seasonally adjusted</p>
+    <div class="chart" id="c-medical"></div>
+    <p class="note"><b>Transformation:</b> 12-month % change of NSA indexes. Medical care covers medical services (doctors, hospitals, health insurance) and medical goods (drugs, equipment), measured at out-of-pocket and premium prices paid by consumers.</p>
+  </section>
+
+  <!-- ENERGY -->
+  <section class="card" data-chart="energy">
+    <p class="kicker">3 · Unavoidable costs</p>
+    <h2>Energy prices</h2>
+    <p class="lede" id="lede-energy"></p>
+    <div class="grid2">
+      <div>
+        <p class="chart-title">CPI-U energy</p>
+        <p class="chart-sub">Percent change from 12 months earlier, NSA</p>
+        <div class="chart" id="c-energy"></div>
+      </div>
+      <div>
+        <p class="chart-title">Regular gasoline, U.S. average retail</p>
+        <p class="chart-sub">U.S. dollars per gallon, weekly, nominal</p>
+        <div class="chart" id="c-gas"></div>
+      </div>
+    </div>
+    <p class="note"><b>Transformation:</b> CPI energy shown as 12-month % change. Gasoline shown in nominal dollars, not adjusted for inflation.</p>
+  </section>
+
+  <!-- CURVE -->
+  <section class="card" data-chart="curve">
+    <p class="kicker">4 · Rates and recession signal</p>
+    <h2>Treasury yield curve</h2>
+    <p class="lede" id="lede-curve"></p>
+    <div class="grid3">
+      <div>
+        <p class="chart-title">Yield curve: latest vs. one year earlier</p>
+        <p class="chart-sub">Percent per annum, by maturity. Not affected by the time range.</p>
+        <div class="chart" id="c-curve"></div>
+      </div>
+      <div>
+        <p class="chart-title">10-year minus 2-year spread</p>
+        <p class="chart-sub">Percentage points, daily. Below 0 = inverted.</p>
+        <div class="chart" id="c-spread"></div>
+      </div>
+      <div>
+        <p class="chart-title">10-year yield: nominal vs. real (TIPS)</p>
+        <p class="chart-sub">Percent per annum, daily</p>
+        <div class="chart" id="c-real"></div>
+      </div>
+    </div>
+    <p class="note"><b>Transformation:</b> none. Yields are Treasury par yields on a constant-maturity, bond-equivalent basis. The spread is the 10-year yield minus the 2-year yield. Nominal minus real yield ≈ "breakeven" inflation expected by the bond market.</p>
+  </section>
+
+  <!-- HOUSING -->
+  <section class="card" data-chart="housing">
+    <p class="kicker">5 · Biggest asset, biggest expense</p>
+    <h2>Home prices vs. rents</h2>
+    <p class="lede" id="lede-housing"></p>
+    <div class="grid3">
+      <div>
+        <p class="chart-title">Home prices and rents</p>
+        <p class="chart-sub">Index, January 2000 = 100</p>
+        <div class="chart" id="c-housing"></div>
+      </div>
+      <div>
+        <p class="chart-title">Price-to-rent ratio</p>
+        <p class="chart-sub">FHFA HPI ÷ CPI rent, January 2000 = 100</p>
+        <div class="chart" id="c-ptr"></div>
+      </div>
+      <div>
+        <p class="chart-title">30-year fixed mortgage rate</p>
+        <p class="chart-sub">Percent, weekly</p>
+        <div class="chart" id="c-mortgage"></div>
+      </div>
+    </div>
+    <p class="note"><b>Transformations:</b> each index is rebased so that January 2000 = 100 (value ÷ Jan-2000 value × 100). <b>Real</b> home prices = FHFA HPI ÷ CPI-U all items (SA), then rebased. Price-to-rent = FHFA HPI ÷ CPI rent of primary residence, then rebased. Note: CPI rent covers all existing leases, so it trails new-lease market rents by several months.</p>
+  </section>
+
+  <!-- LABOR -->
+  <section class="card" data-chart="labor">
+    <p class="kicker">6 · Jobs</p>
+    <h2>Unemployment and underemployment</h2>
+    <p class="lede" id="lede-labor"></p>
+    <p class="chart-title">U-3 (official) vs. U-6 (broad underemployment)</p>
+    <p class="chart-sub">Percent, monthly, seasonally adjusted</p>
+    <div class="chart" id="c-labor"></div>
+    <p class="note"><b>Transformation:</b> none. U-6 adds to U-3 the marginally attached (including discouraged workers) and people working part-time who want full-time work. The gap between them measures hidden slack. October 2025 is blank: the household survey was not conducted during the federal government shutdown.</p>
+  </section>
+
+  <!-- GROWTH -->
+  <section class="card" data-chart="growth">
+    <p class="kicker">7 · Growth and who owns it</p>
+    <h2>Real GDP per capita and the distribution of wealth</h2>
+    <p class="lede" id="lede-growth"></p>
+    <div class="grid2">
+      <div>
+        <p class="chart-title">Real GDP per capita</p>
+        <p class="chart-sub">Chained 2017 dollars, quarterly, seasonally adjusted annual rate</p>
+        <div class="chart" id="c-gdp"></div>
+      </div>
+      <div>
+        <p class="chart-title">Share of U.S. household net worth by wealth percentile</p>
+        <p class="chart-sub">Percent of total, quarterly (shares sum to 100)</p>
+        <div class="chart" id="c-wealth"></div>
+      </div>
+    </div>
+    <p class="note"><b>Transformation:</b> none. GDP per capita is an average and has no distribution of its own. The distribution panel uses the Federal Reserve's Distributional Financial Accounts. The top 1% hold mostly equities and private businesses; the 50th–90th percentile hold mostly real estate and pensions. Shares therefore move with stock vs. home prices.</p>
+  </section>
+
+  <footer>
+    <p><b>Data notes:</b> All series are retrieved from FRED (Federal Reserve Bank of St. Louis), which republishes the original agency releases listed in each table. All values are in U.S. dollars or USD-based indexes. No exchange-rate series are used, so no FX quotation convention applies. Missing daily values (market holidays) are skipped.</p>
+    <p>Built with Claude Code · Educational project, not investment advice.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const C = DATA.charts;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmtDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric", timeZone: "UTC"});
+const fmtMonth = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", timeZone: "UTC"});
+// Latest NON-missing observation (monthly arrays keep nulls for gaps such as Oct 2025)
+const lastIdx = s => { for (let i = s.length - 1; i >= 0; i--) if (s[i][1] != null) return i; return -1; };
+const last = s => s[lastIdx(s)];
+const nAgo = (s, n) => { // n periods before the latest valid point; falls back to nearest earlier valid value
+  for (let i = lastIdx(s) - n; i >= 0; i--) if (s[i][1] != null) return s[i]; return s[0]; };
+const sign = v => (v > 0 ? "+" : "") + v.toFixed(1);
+
+// ---------- header stamps
+const ref = new Date(DATA.refreshed_utc);
+document.getElementById("refreshed").textContent =
+  ref.toLocaleString("en-US", {dateStyle: "medium", timeStyle: "short", timeZone: "UTC"}) + " UTC  (" +
+  ref.toLocaleString("en-US", {dateStyle: "medium", timeStyle: "short"}) + " your time)";
+
+// ---------- metadata tables (appended to each card)
+function metaTable(meta, transformNote) {
+  const rows = meta.map(m => `<tr><td>${m.name}</td><td>${m.units}</td><td>${m.freq}</td>
+    <td><a href="${m.source_url}" target="_blank" rel="noopener">${m.source}</a></td>
+    <td><a href="${m.fred_url}" target="_blank" rel="noopener">${m.id}</a></td>
+    <td>${fmtDate(m.latest_obs)}</td><td class="num">${m.latest_value}</td></tr>`).join("");
+  return `<details><summary>Sources, units and latest observations</summary><table>
+    <tr><th>Series</th><th>Units</th><th>Frequency</th><th>Original source</th><th>FRED ID</th><th>Latest observation</th><th>Latest value</th></tr>${rows}</table></details>`;
+}
+function dataTable(cols) { // cols: [{label, series}] -> last 12 rows of first series
+  const base = cols[0].series.slice(-12).reverse();
+  const maps = cols.map(c => new Map(c.series));
+  const rows = base.map(([d]) => `<tr><td>${d}</td>${maps.map(m => `<td class="num">${m.get(d) != null ? (+m.get(d)).toFixed(2) : "–"}</td>`).join("")}</tr>`).join("");
+  return `<details><summary>Data table (latest 12 observations)</summary><table><tr><th>Date</th>${cols.map(c => `<th style="text-align:right">${c.label}</th>`).join("")}</tr>${rows}</table></details>`;
+}
+const addTables = (key, meta, cols) => document.querySelector(`[data-chart="${key}"]`).insertAdjacentHTML("beforeend", dataTable(cols) + metaTable(meta));
+
+// ---------- plotting
+const TIME_CHARTS = [];
+function baseLayout(extra = {}) {
+  return Object.assign({
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: {family: 'system-ui, -apple-system, "Segoe UI", sans-serif', size: 12, color: css("--ink-2")},
+    margin: {l: 48, r: 12, t: 30, b: 32},
+    hovermode: "x unified",
+    hoverlabel: {bgcolor: css("--surface"), bordercolor: css("--axis"), font: {color: css("--ink")}},
+    legend: {orientation: "h", x: 0, y: 1, yanchor: "bottom", font: {size: 12, color: css("--ink-2")}},
+    xaxis: {showgrid: false, linecolor: css("--axis"), tickcolor: css("--axis"), ticks: "outside", ticklen: 4,
+            tickfont: {color: css("--muted")}},
+    yaxis: {gridcolor: css("--grid"), zeroline: false, linecolor: css("--axis"), tickfont: {color: css("--muted")}},
+  }, extra);
+}
+function recessionShapes() {
+  return DATA.recessions.map(([a, b]) => ({type: "rect", xref: "x", yref: "paper", x0: a, x1: b, y0: 0, y1: 1,
+    fillcolor: css("--rec"), line: {width: 0}, layer: "below"}));
+}
+function hline(y, color, dash = "dot") {
+  return {type: "line", xref: "paper", x0: 0, x1: 1, yref: "y", y0: y, y1: y, line: {color, width: 1, dash}, layer: "below"};
+}
+function line(series, name, color, opts = {}) {
+  return Object.assign({x: series.map(p => p[0]), y: series.map(p => p[1]), name, type: "scatter", mode: "lines",
+    line: {color, width: 2}, hovertemplate: `%{y:.2f}`}, opts);
+}
+const CONFIG = {displayModeBar: false, responsive: true};
+function timeChart(id, traces, opts = {}) {
+  const layout = baseLayout(opts.layout || {});
+  layout.shapes = [...recessionShapes(), ...(opts.shapes || [])];
+  if (opts.ysuffix) layout.yaxis.ticksuffix = opts.ysuffix;
+  if (opts.yprefix) layout.yaxis.tickprefix = opts.yprefix;
+  if (opts.showlegend === false) { layout.showlegend = false; layout.margin = Object.assign({}, layout.margin, {t: 8}); }
+  Plotly.newPlot(id, traces, layout, CONFIG);
+  TIME_CHARTS.push({id, fixedY: opts.fixedY, includeZero: opts.includeZero, refs: opts.refs || []});
+}
+
+function render() {
+  TIME_CHARTS.length = 0;
+  const S1 = css("--s1"), S2 = css("--s2"), S3 = css("--s3"), S4 = css("--s4"), MUTED = css("--muted");
+
+  // 1 Inflation
+  const inf = C.inflation.series;
+  timeChart("c-inflation", [line(inf.headline, "Headline CPI", S1, {hovertemplate: "%{y:.1f}%"}),
+                            line(inf.core, "Core CPI", S2, {hovertemplate: "%{y:.1f}%"})],
+            {ysuffix: "%", shapes: [hline(2, MUTED)], refs: [2], includeZero: true});
+
+  // 2 Medical
+  const med = C.medical.series;
+  timeChart("c-medical", [line(med.medical, "Medical care", S1, {hovertemplate: "%{y:.1f}%"}),
+                          line(med.headline, "All items", MUTED, {hovertemplate: "%{y:.1f}%", line: {color: MUTED, width: 1.5}})],
+            {ysuffix: "%", includeZero: true});
+
+  // 3 Energy
+  const en = C.energy.series;
+  timeChart("c-energy", [line(en.energy, "CPI energy", S1, {hovertemplate: "%{y:.1f}%"})],
+            {ysuffix: "%", showlegend: false, shapes: [hline(0, css("--axis"), "solid")], includeZero: true});
+  timeChart("c-gas", [line(en.gasoline, "Regular gasoline", S1, {hovertemplate: "$%{y:.2f}"})],
+            {yprefix: "$", showlegend: false});
+
+  // 4 Curve snapshot (category-like spacing by maturity)
+  const cv = C.curve;
+  const lbl = cv.latest.points.map(p => p.label);
+  Plotly.newPlot("c-curve", [
+    {x: lbl, y: cv.year_ago.points.map(p => p.value), name: fmtDate(cv.year_ago.date), type: "scatter", mode: "lines+markers",
+     line: {color: MUTED, width: 2}, marker: {size: 8, color: MUTED, line: {color: css("--surface"), width: 2}}, hovertemplate: "%{y:.2f}%"},
+    {x: lbl, y: cv.latest.points.map(p => p.value), name: fmtDate(cv.latest.date), type: "scatter", mode: "lines+markers",
+     line: {color: S1, width: 2}, marker: {size: 8, color: S1, line: {color: css("--surface"), width: 2}}, hovertemplate: "%{y:.2f}%"},
+  ], Object.assign(baseLayout(), {xaxis: Object.assign(baseLayout().xaxis, {type: "category"}),
+                                  yaxis: Object.assign(baseLayout().yaxis, {ticksuffix: "%"})}), CONFIG);
+  timeChart("c-spread", [line(cv.spread, "10y−2y", S1, {hovertemplate: "%{y:.2f} pp"})],
+            {showlegend: false, shapes: [hline(0, css("--critical"), "solid")], includeZero: true});
+  timeChart("c-real", [line(cv.nominal10, "Nominal 10y", S1, {hovertemplate: "%{y:.2f}%"}),
+                       line(cv.real10, "Real 10y (TIPS)", S2, {hovertemplate: "%{y:.2f}%"})],
+            {ysuffix: "%", shapes: [hline(0, css("--axis"), "solid")], includeZero: true});
+
+  // 5 Housing
+  const h = C.housing.series;
+  timeChart("c-housing", [line(h.hpi_nominal, "Home prices", S1, {hovertemplate: "%{y:.0f}"}),
+                          line(h.hpi_real, "Real home prices", S3, {hovertemplate: "%{y:.0f}"}),
+                          line(h.rent, "Rent (CPI)", S2, {hovertemplate: "%{y:.0f}"})],
+            {shapes: [hline(100, MUTED)], refs: [100]});
+  timeChart("c-ptr", [line(h.price_to_rent, "Price-to-rent", S1, {hovertemplate: "%{y:.1f}"})],
+            {showlegend: false, shapes: [hline(100, MUTED)], refs: [100]});
+  timeChart("c-mortgage", [line(h.mortgage, "30y mortgage", S1, {hovertemplate: "%{y:.2f}%"})],
+            {ysuffix: "%", showlegend: false});
+
+  // 6 Labor
+  const lb = C.labor.series;
+  timeChart("c-labor", [line(lb.u6, "U-6 underemployment", S2, {hovertemplate: "%{y:.1f}%"}),
+                        line(lb.u3, "U-3 unemployment", S1, {hovertemplate: "%{y:.1f}%"})],
+            {ysuffix: "%", includeZero: true});
+
+  // 7 Growth + wealth
+  const g = C.growth.series;
+  timeChart("c-gdp", [line(g.gdp_pc, "Real GDP per capita", S1, {hovertemplate: "$%{y:,.0f}"})],
+            {yprefix: "$", showlegend: false});
+  const area = (s, name, color) => line(s, name, color, {stackgroup: "w", fill: "tonexty", hovertemplate: "%{y:.1f}%",
+                                                         line: {color: css("--surface"), width: 1.5}, fillcolor: color});
+  timeChart("c-wealth", [area(g.bottom50, "Bottom 50%", S4), area(g.next40, "50th–90th", S3),
+                         area(g.next9, "90th–99th", S2), area(g.top1, "Top 1%", S1)],
+            {ysuffix: "%", fixedY: [0, 100], layout: {legend: {orientation: "h", x: 0, y: 1, yanchor: "bottom", traceorder: "reversed", font: {size: 12, color: css("--ink-2")}}}});
+  applyRange(currentYears);
+}
+
+// ---------- shared time-range filter with y-autoscale to visible window
+let currentYears = 0;
+function applyRange(years) {
+  currentYears = years;
+  const end = new Date(DATA.refreshed_utc);
+  const start = years ? new Date(Date.UTC(end.getUTCFullYear() - years, end.getUTCMonth(), 1)) : new Date(DATA.sample_start + "T00:00:00Z");
+  const s = start.toISOString().slice(0, 10), e = end.toISOString().slice(0, 10);
+  for (const c of TIME_CHARTS) {
+    const el = document.getElementById(c.id);
+    let lo = Infinity, hi = -Infinity;
+    if (!c.fixedY) {
+      for (const tr of el.data) tr.x.forEach((x, i) => { if (x >= s && tr.y[i] != null) { lo = Math.min(lo, tr.y[i]); hi = Math.max(hi, tr.y[i]); } });
+      for (const r of c.refs) { lo = Math.min(lo, r); hi = Math.max(hi, r); }
+      if (c.includeZero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      const pad = (hi - lo) * 0.08 || 1;
+      lo -= pad; hi += pad;
+    }
+    Plotly.relayout(el, {"xaxis.range": [s, e], "yaxis.range": c.fixedY || [lo, hi]});
+  }
+}
+document.querySelectorAll("#range button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#range button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  applyRange(+b.dataset.years);
+}));
+
+// ---------- regime panel + narrative ledes (all computed from the data)
+function narrative() {
+  const R = DATA.regime;
+  const names = ["Goldilocks", "Overheating", "Disinflationary slowdown", "Stagflation risk"];
+  document.getElementById("quad-name").textContent = R.quadrant;
+  document.getElementById("quad-desc").textContent = R.quadrant_desc + ".";
+  document.getElementById("quad-grid").innerHTML =
+    [["Goldilocks", "Steady growth · cooling inflation"], ["Overheating", "Steady growth · firm inflation"],
+     ["Disinflationary slowdown", "Slowing growth · cooling inflation"], ["Stagflation risk", "Slowing growth · firm inflation"]]
+      .map(([n, d]) => `<div class="${n === R.quadrant ? "on" : ""}">${n === R.quadrant ? "● " : ""}${n}<br><span style="font-weight:400">${d}</span></div>`).join("");
+
+  const I = R.inflation, G = R.growth;
+  const inflColor = I.up ? (I.direction === "Rising" ? "--critical" : "--serious") : "--good";
+  document.getElementById("infl-dot").style.background = css(inflColor);
+  document.getElementById("infl-dir").textContent = I.direction + (I.direction === "Flat" ? (I.hot ? " (above target)" : " (near target)") : "");
+  document.getElementById("infl-text").textContent =
+    `Core CPI ${I.core_now.toFixed(1)}% YoY in ${fmtMonth(I.as_of)}, vs ${I.core_6m.toFixed(1)}% six months earlier (${(I.change > 0 ? "+" : "") + I.change.toFixed(2)} pp).`;
+  document.getElementById("grow-dot").style.background = css(G.direction === "Slowing" ? "--serious" : "--good");
+  document.getElementById("grow-dir").textContent = G.direction;
+  document.getElementById("grow-text").textContent =
+    `Unemployment gap ${G.sahm_gap.toFixed(2)} pp · real GDP per capita ${sign(G.gdp_pc_yoy)}% YoY · 10y–2y ${G.spread_now.toFixed(2)} pp.`;
+  document.getElementById("grow-signals").innerHTML = G.signals.length
+    ? G.signals.map(s => `<li>${s}</li>`).join("") : "<li>No weakening signals triggered</li>";
+
+  // Stat tiles
+  const st = [
+    ["Headline CPI", last(C.inflation.series.headline), "%", 1],
+    ["Core CPI", last(C.inflation.series.core), "%", 1],
+    ["10y Treasury", last(C.curve.nominal10), "%", 2],
+    ["10y real (TIPS)", last(C.curve.real10), "%", 2],
+    ["30y mortgage", last(C.housing.series.mortgage), "%", 2],
+    ["Unemployment rate", last(C.labor.series.u3), "%", 1],
+    ["Underemployment rate", last(C.labor.series.u6), "%", 1],
+  ];
+  document.getElementById("stats").innerHTML = st.map(([k, [d, v], u, dp]) =>
+    `<div class="stat"><div class="k">${k}</div><div class="v">${(+v).toFixed(dp)}${u}</div><div class="d">as of ${fmtDate(d)}</div></div>`).join("");
+
+  // Ledes
+  const hl = last(C.inflation.series.headline), co = last(C.inflation.series.core), hl12 = nAgo(C.inflation.series.headline, 12);
+  document.getElementById("lede-inflation").textContent =
+    `Prices were ${hl[1].toFixed(1)}% higher in ${fmtMonth(hl[0])} than a year earlier (core: ${co[1].toFixed(1)}%), compared with ${hl12[1].toFixed(1)}% a year before. ` +
+    `A cash return below this rate loses purchasing power.`;
+  const md = last(C.medical.series.medical);
+  document.getElementById("lede-medical").textContent =
+    `Medical care prices rose ${md[1].toFixed(1)}% over the year to ${fmtMonth(md[0])}, ${md[1] >= hl[1] ? "faster" : "slower"} than overall inflation (${hl[1].toFixed(1)}%), a gap of ${sign(md[1] - hl[1])} pp.`;
+  const ey = last(C.energy.series.energy), gs = last(C.energy.series.gasoline), gs52 = nAgo(C.energy.series.gasoline, 52);
+  document.getElementById("lede-energy").textContent =
+    `Energy CPI is ${sign(ey[1])}% year over year (${fmtMonth(ey[0])}). Regular gasoline averaged $${gs[1].toFixed(2)}/gal in the week of ${fmtDate(gs[0])}, vs $${gs52[1].toFixed(2)} a year earlier.`;
+  const sp = last(C.curve.spread), n10 = last(C.curve.nominal10), r10 = last(C.curve.real10);
+  document.getElementById("lede-curve").textContent =
+    `The 10y–2y spread is ${sp[1].toFixed(2)} pp (${sp[1] < 0 ? "inverted" : "positively sloped"}) as of ${fmtDate(sp[0])}. ` +
+    `The 10-year yields ${n10[1].toFixed(2)}% nominal and ${r10[1].toFixed(2)}% after inflation, implying about ${(n10[1] - r10[1]).toFixed(2)}% expected inflation.`;
+  const hp = last(C.housing.series.hpi_real), ptr = last(C.housing.series.price_to_rent), mo = last(C.housing.series.mortgage);
+  const ptrMax = Math.max(...C.housing.series.price_to_rent.map(p => p[1]));
+  document.getElementById("lede-housing").textContent =
+    `Since 2000, inflation-adjusted home prices are up ${(hp[1] - 100).toFixed(0)}% and the price-to-rent ratio is ${ptr[1].toFixed(0)} (2000 = 100; series peak ${ptrMax.toFixed(0)}). ` +
+    `With 30-year mortgages at ${mo[1].toFixed(2)}%, buying is ${ptr[1] > 120 ? "expensive" : "moderately priced"} relative to renting by historical standards.`;
+  const u3 = last(C.labor.series.u3), u6 = last(C.labor.series.u6), u3y = nAgo(C.labor.series.u3, 12);
+  document.getElementById("lede-labor").textContent =
+    `Unemployment is ${u3[1].toFixed(1)}% (${fmtMonth(u3[0])}), ${sign(u3[1] - u3y[1])} pp vs a year earlier. Broad underemployment (U-6) is ${u6[1].toFixed(1)}%, a gap of ${(u6[1] - u3[1]).toFixed(1)} pp.`;
+  const gp = last(C.growth.series.gdp_pc), t1 = last(C.growth.series.top1), b50 = last(C.growth.series.bottom50);
+  const t1_00 = C.growth.series.top1[0], b50_00 = C.growth.series.bottom50[0];
+  document.getElementById("lede-growth").textContent =
+    `Real GDP per capita was $${Math.round(gp[1]).toLocaleString()} in ${fmtMonth(gp[0])} (${sign(R.growth.gdp_pc_yoy)}% YoY). ` +
+    `The top 1% hold ${t1[1].toFixed(1)}% of household wealth (vs ${t1_00[1].toFixed(1)}% in 2000); the bottom 50% hold ${b50[1].toFixed(1)}% (vs ${b50_00[1].toFixed(1)}%).`;
+
+  // Tables
+  addTables("inflation", C.inflation.meta, [{label: "Headline YoY %", series: C.inflation.series.headline}, {label: "Core YoY %", series: C.inflation.series.core}]);
+  addTables("medical", C.medical.meta, [{label: "Medical YoY %", series: C.medical.series.medical}, {label: "All items YoY %", series: C.medical.series.headline}]);
+  addTables("energy", C.energy.meta, [{label: "Energy CPI YoY %", series: C.energy.series.energy}]);
+  addTables("curve", C.curve.meta, [{label: "10y−2y (pp)", series: C.curve.spread}, {label: "10y %", series: C.curve.nominal10}, {label: "10y real %", series: C.curve.real10}]);
+  addTables("housing", C.housing.meta, [{label: "HPI (2000=100)", series: C.housing.series.hpi_nominal}, {label: "Real HPI", series: C.housing.series.hpi_real}, {label: "Rent", series: C.housing.series.rent}, {label: "Price/rent", series: C.housing.series.price_to_rent}]);
+  addTables("labor", C.labor.meta, [{label: "U-3 %", series: C.labor.series.u3}, {label: "U-6 %", series: C.labor.series.u6}]);
+  addTables("growth", C.growth.meta, [{label: "Real GDP pc ($)", series: C.growth.series.gdp_pc}, {label: "Top 1 %", series: C.growth.series.top1}, {label: "90–99 %", series: C.growth.series.next9}, {label: "50–90 %", series: C.growth.series.next40}, {label: "Bottom 50 %", series: C.growth.series.bottom50}]);
+}
+
+narrative();
+render();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+</script>
+</body>
+</html>

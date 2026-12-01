@@ -1,0 +1,40 @@
+# Source verification report
+
+Run: **2026-12-01 01:47 UTC** · Dashboard refresh checked: **2026-12-01T01:47:26Z** · Result: **30/30 checks match**
+
+Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
+
+| Series | Obs. date | Dashboard | Original source | Source value | Status |
+|---|---|---|---|---|---|
+| `CPIAUCNS` CPI-U: All items | 2026-10-01 | 337.511 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUUR0000SA0) (CUUR0000SA0) | 337.511 | MATCH |
+| `CPILFENS` CPI-U: All items less food & energy (core) | 2026-10-01 | 339.921 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUUR0000SA0L1E) (CUUR0000SA0L1E) | 339.921 | MATCH |
+| `CPIMEDNS` CPI-U: Medical care | 2026-10-01 | 595.467 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUUR0000SAM) (CUUR0000SAM) | 595.467 | MATCH |
+| `CPIENGNS` CPI-U: Energy | 2026-10-01 | 340.061 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUUR0000SA0E) (CUUR0000SA0E) | 340.061 | MATCH |
+| `CUSR0000SEHA` CPI-U: Rent of primary residence | 2026-10-01 | 451.337 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUSR0000SEHA) (CUSR0000SEHA) | 451.337 | MATCH |
+| `CPIAUCSL` CPI-U: All items (SA), used to deflate home prices | 2026-10-01 | 337.476 | [BLS Public Data API v2](https://data.bls.gov/timeseries/CUSR0000SA0) (CUSR0000SA0) | 337.476 | MATCH |
+| `UNRATE` Unemployment rate (U-3) | 2026-10-01 | 4.1 | [BLS Public Data API v2](https://data.bls.gov/timeseries/LNS14000000) (LNS14000000) | 4.1 | MATCH |
+| `U6RATE` U-6: Unemployed + marginally attached + part-time for economic reasons | 2026-10-01 | 7.9 | [BLS Public Data API v2](https://data.bls.gov/timeseries/LNS13327709) (LNS13327709) | 7.9 | MATCH |
+| `CPI 12-mo % (transformed)` Headline CPI YoY shown on dashboard | 2026-09-01 | 3.74 | [Re-derived from BLS CUUR0000SA0 levels](https://data.bls.gov/timeseries/CUUR0000SA0) (CUUR0000SA0) | 3.74 | MATCH |
+| `DGS1MO` Treasury constant maturity, 1-month | 2026-11-27 | 4.27 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (1 Mo) | 4.27 | MATCH |
+| `DGS3MO` Treasury constant maturity, 3-month | 2026-11-27 | 4.35 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (3 Mo) | 4.35 | MATCH |
+| `DGS6MO` Treasury constant maturity, 6-month | 2026-11-27 | 4.46 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (6 Mo) | 4.46 | MATCH |
+| `DGS1` Treasury constant maturity, 1-year | 2026-11-27 | 4.61 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (1 Yr) | 4.61 | MATCH |
+| `DGS2` Treasury constant maturity, 2-year | 2026-11-27 | 4.69 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (2 Yr) | 4.69 | MATCH |
+| `DGS3` Treasury constant maturity, 3-year | 2026-11-27 | 4.72 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (3 Yr) | 4.72 | MATCH |
+| `DGS5` Treasury constant maturity, 5-year | 2026-11-27 | 4.74 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (5 Yr) | 4.74 | MATCH |
+| `DGS7` Treasury constant maturity, 7-year | 2026-11-27 | 4.82 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (7 Yr) | 4.82 | MATCH |
+| `DGS10` Treasury constant maturity, 10-year | 2026-11-27 | 4.94 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr) | 4.94 | MATCH |
+| `DGS20` Treasury constant maturity, 20-year | 2026-11-27 | 5.36 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (20 Yr) | 5.36 | MATCH |
+| `DGS30` Treasury constant maturity, 30-year | 2026-11-27 | 5.33 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (30 Yr) | 5.33 | MATCH |
+| `T10Y2Y` 10-year minus 2-year Treasury spread | 2026-11-30 | 0.19 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr minus 2 Yr) | 0.19 | MATCH |
+| `DFII10` 10-year TIPS (real) yield | 2026-11-27 | 2.79 | [U.S. Treasury Daily Par Real Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 YR) | 2.79 | MATCH |
+| `HPIPONM226S` FHFA Purchase-Only House Price Index, U.S. | 2026-09-01 | 444.44 | [FHFA monthly purchase-only HPI workbook](https://www.fhfa.gov/hpi/download/monthly/hpi_po_monthly_hist.xlsx) (USA (SA)) | 444.44 | MATCH |
+| `GASREGW` Regular gasoline, U.S. retail price | 2026-11-23 | 3.642 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.642 | MATCH |
+| `MORTGAGE30US` 30-year fixed mortgage rate average | 2026-11-25 | 7.21 | [Freddie Mac PMMS historical weekly data](https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx) (30 yr FRM) | 7.21 | MATCH |
+| `A939RX0Q048SBEA` Real GDP per capita | 2026-07-01 | 71909.0 | [BEA NIPA flat file (Table 7.1)](https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt) (A939RX 2026Q3) | 71909.0 | MATCH |
+| `WFRBST01134` Share of net worth: Top 1% | 2026-04-01 | 32.5 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (TopPt1+RemainingTop1 2026:Q2) | 32.5 | MATCH |
+| `WFRBSN09161` Share of net worth: 90th-99th percentile | 2026-04-01 | 36.4 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next9 2026:Q2) | 36.4 | MATCH |
+| `WFRBSN40188` Share of net worth: 50th-90th percentile | 2026-04-01 | 28.8 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next40 2026:Q2) | 28.8 | MATCH |
+| `WFRBSB50215` Share of net worth: Bottom 50% | 2026-04-01 | 2.3 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Bottom50 2026:Q2) | 2.3 | MATCH |
+
+`USREC` (NBER recession shading) is checked by hand against the NBER business-cycle chronology; see VERIFICATION.md.

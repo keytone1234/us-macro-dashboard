@@ -1,0 +1,43 @@
+name: Refresh dashboard
+
+on:
+  schedule:
+    # 14:00 UTC catches the 8:30 a.m. ET BLS/BEA releases; 23:00 UTC catches
+    # Treasury's end-of-day yield curve (posted late afternoon ET).
+    - cron: "0 14 * * *"
+    - cron: "0 23 * * *"
+  workflow_dispatch: {}   # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch data and rebuild dashboard
+        run: python -u scripts/build_dashboard.py
+
+      - name: Cross-check latest values against original sources
+        run: python -u scripts/verify_sources.py
+        continue-on-error: true   # a slow agency site should not block the refresh
+
+      - name: Commit refreshed dashboard and logs
+        if: always()              # also commits the FAILED log row if a fetch broke
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git add docs logs verification
+          git commit -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "Nothing to commit"
+          git push
