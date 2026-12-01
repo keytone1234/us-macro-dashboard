@@ -75,6 +75,10 @@
                  padding: 22px 24px 16px; margin: 18px 0; scroll-margin-top: 64px;
                  box-shadow: 0 1px 2px rgba(19,41,75,.04), 0 6px 18px rgba(19,41,75,.05);
                  border-top: 3px solid var(--navy-2); }
+  .totop { font-size: 13px; color: var(--navy-2); text-decoration: none; font-weight: 600; }
+  .totop:hover { text-decoration: underline; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 4px rgba(31,69,128,.45); } 100% { box-shadow: 0 0 0 0 rgba(31,69,128,0), 0 6px 18px rgba(19,41,75,.05); } }
+  section.card.flash { animation: flash 1.6s ease-out; }
   .card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 2px; }
   .ico-chip { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
               background: var(--chip-blue); color: var(--navy-2); flex: none; }
@@ -154,7 +158,7 @@
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   </defs>
 </svg>
-<header class="hero">
+<header class="hero" id="top">
   <div class="hero-inner">
     <div>
       <span class="eyebrow"><svg class="ico"><use href="#i-flag"/></svg> United States · Macro monitor for investors</span>
@@ -165,7 +169,7 @@
         <div><svg class="ico"><use href="#i-calendar"/></svg>Refreshes twice daily, 14:00 and 23:00 UTC (GitHub Actions)</div>
         <div><svg class="ico"><use href="#i-candle"/></svg>Sample: January 2000 to latest</div>
       </div>
-      <nav class="sec-nav" aria-label="Sections">
+      <nav class="sec-nav" aria-label="Sections" data-jumpnav>
         <a href="#regime-card"><svg class="ico"><use href="#i-hand"/></svg>Regime</a>
         <a href="#sec-inflation"><svg class="ico"><use href="#i-cart"/></svg>Inflation</a>
         <a href="#sec-medical"><svg class="ico"><use href="#i-medical"/></svg>Healthcare</a>
@@ -210,8 +214,10 @@
       <button data-years="0" aria-pressed="true">Since 2000</button>
       <button data-years="10" aria-pressed="false">10Y</button>
       <button data-years="5" aria-pressed="false">5Y</button>
+      <button data-years="1" aria-pressed="false">1Y</button>
     </div>
     <span class="legend-note"><i class="swatch"></i> Shaded = NBER recession</span>
+    <a href="#top" class="totop" data-jump>↑ Back to top</a>
   </div>
 
   <!-- REGIME -->
@@ -617,6 +623,19 @@ function narrative() {
   addTables("labor", C.labor.meta, [{label: "U-3 %", series: C.labor.series.u3}, {label: "U-6 %", series: C.labor.series.u6}]);
   addTables("growth", C.growth.meta, [{label: "Real GDP pc ($)", series: C.growth.series.gdp_pc}, {label: "Top 1 %", series: C.growth.series.top1}, {label: "90–99 %", series: C.growth.series.next9}, {label: "50–90 %", series: C.growth.series.next40}, {label: "Bottom 50 %", series: C.growth.series.bottom50}]);
 }
+
+// ---------- in-page navigation (works on GitHub Pages and inside Streamlit's iframe,
+// where following a plain "#anchor" link would try to navigate the frame instead)
+function jumpTo(hash) {
+  const el = document.querySelector(hash);
+  if (!el) return;
+  el.scrollIntoView({behavior: "smooth", block: "start"});
+  if (el.classList.contains("card")) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
+document.querySelectorAll("[data-jumpnav] a, a[data-jump]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  jumpTo(a.getAttribute("href"));
+}));
 
 narrative();
 render();

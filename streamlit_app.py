@@ -30,11 +30,14 @@ st.markdown(
         padding: 0 !important; max-width: 100% !important;
       }
       [data-testid="stVerticalBlock"] { gap: 0 !important; }
-      iframe { display: block; border: 0; }
+      /* The dashboard frame is exactly one screen tall and scrolls internally,
+         so the section icons, "Back to top" and the sticky time-range bar work. */
+      iframe { display: block; border: 0; width: 100%; height: 100vh !important; }
+      html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { overflow: hidden !important; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 html = (Path(__file__).parent / "docs" / "index.html").read_text(encoding="utf-8")
-components.html(html, height=6000, scrolling=True)
+components.html(html, height=900, scrolling=True)
