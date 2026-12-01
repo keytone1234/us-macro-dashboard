@@ -55,7 +55,7 @@ The repository is public. The dashboard is hosted on **Streamlit Community Cloud
 - **Refresh:** GitHub Actions rebuilds `docs/index.html` twice a day and commits it. Streamlit redeploys automatically on every push, so the hosted page always shows the latest successful refresh.
 - **Manual refresh:** Actions → *Refresh dashboard* → *Run workflow*.
 - **Setup (one time):** on share.streamlit.io, choose *Create app*, pick this repository, branch `main`, main file `streamlit_app.py`, then *Deploy*.
-- **Alternative:** GitHub Pages can also serve `/docs` directly (Settings → Pages → branch `main`, folder `/docs`).
+- **GitHub Pages:** the same page is also live at https://keytone1234.github.io/us-macro-dashboard/ (served from `main` → `/docs`). It updates within a minute or two of each refresh commit.
 
 ## Known data issue
 
