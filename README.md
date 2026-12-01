@@ -50,12 +50,12 @@ Then open http://localhost:8765. You can also open `docs/index.html` directly, s
 
 ## Hosting
 
-The repository is private. The dashboard is hosted on **Streamlit Community Cloud** with [streamlit_app.py](streamlit_app.py), which serves `docs/index.html`.
+The repository is public. The dashboard is hosted on **Streamlit Community Cloud** with [streamlit_app.py](streamlit_app.py), which serves `docs/index.html`.
 
 - **Refresh:** GitHub Actions rebuilds `docs/index.html` twice a day and commits it. Streamlit redeploys automatically on every push, so the hosted page always shows the latest successful refresh.
 - **Manual refresh:** Actions → *Refresh dashboard* → *Run workflow*.
-- **Setup (one time):** on share.streamlit.io, choose *Create app*, pick this repository, branch `main`, main file `streamlit_app.py`, then *Deploy*. Streamlit asks for permission to read private repositories the first time.
-- **Alternative:** GitHub Pages can serve `/docs` directly if the repository is made public.
+- **Setup (one time):** on share.streamlit.io, choose *Create app*, pick this repository, branch `main`, main file `streamlit_app.py`, then *Deploy*.
+- **Alternative:** GitHub Pages can also serve `/docs` directly (Settings → Pages → branch `main`, folder `/docs`).
 
 ## Known data issue
 
