@@ -1,5 +1,5 @@
 {
- "refreshed_utc": "2026-12-01T02:16:12Z",
+ "refreshed_utc": "2026-12-02T12:16:42Z",
  "sample_start": "2000-01-01",
  "recessions": [
   [
@@ -12162,6 +12162,10 @@
      [
       "2026-11-23",
       3.642
+     ],
+     [
+      "2026-11-30",
+      3.505
      ]
     ]
    },
@@ -12185,89 +12189,89 @@
      "source": "U.S. Energy Information Administration (EIA)",
      "source_url": "https://www.eia.gov/petroleum/gasdiesel/",
      "fred_url": "https://fred.stlouisfed.org/series/GASREGW",
-     "latest_obs": "2026-11-23",
-     "latest_value": 3.642
+     "latest_obs": "2026-11-30",
+     "latest_value": 3.505
     }
    ]
   },
   "curve": {
    "latest": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "points": [
      {
       "label": "1M",
       "years": 0.08333333333333333,
-      "value": 4.27
+      "value": 4.28
      },
      {
       "label": "3M",
       "years": 0.25,
-      "value": 4.35
+      "value": 4.32
      },
      {
       "label": "6M",
       "years": 0.5,
-      "value": 4.46
+      "value": 4.5
      },
      {
       "label": "1Y",
       "years": 1,
-      "value": 4.61
+      "value": 4.64
      },
      {
       "label": "2Y",
       "years": 2,
-      "value": 4.69
+      "value": 4.74
      },
      {
       "label": "3Y",
       "years": 3,
-      "value": 4.72
+      "value": 4.74
      },
      {
       "label": "5Y",
       "years": 5,
-      "value": 4.74
+      "value": 4.76
      },
      {
       "label": "7Y",
       "years": 7,
-      "value": 4.82
+      "value": 4.83
      },
      {
       "label": "10Y",
       "years": 10,
-      "value": 4.94
+      "value": 4.93
      },
      {
       "label": "20Y",
       "years": 20,
-      "value": 5.36
+      "value": 5.35
      },
      {
       "label": "30Y",
       "years": 30,
-      "value": 5.33
+      "value": 5.31
      }
     ]
    },
    "year_ago": {
-    "date": "2025-11-26",
+    "date": "2025-11-28",
     "points": [
      {
       "label": "1M",
       "years": 0.08333333333333333,
-      "value": 4.06
+      "value": 4.05
      },
      {
       "label": "3M",
       "years": 0.25,
-      "value": 3.92
+      "value": 3.88
      },
      {
       "label": "6M",
       "years": 0.5,
-      "value": 3.76
+      "value": 3.74
      },
      {
       "label": "1Y",
@@ -12277,37 +12281,37 @@
      {
       "label": "2Y",
       "years": 2,
-      "value": 3.45
+      "value": 3.47
      },
      {
       "label": "3Y",
       "years": 3,
-      "value": 3.47
+      "value": 3.49
      },
      {
       "label": "5Y",
       "years": 5,
-      "value": 3.56
+      "value": 3.59
      },
      {
       "label": "7Y",
       "years": 7,
-      "value": 3.75
+      "value": 3.78
      },
      {
       "label": "10Y",
       "years": 10,
-      "value": 4.0
+      "value": 4.02
      },
      {
       "label": "20Y",
       "years": 20,
-      "value": 4.6
+      "value": 4.62
      },
      {
       "label": "30Y",
       "years": 30,
-      "value": 4.64
+      "value": 4.67
      }
     ]
    },
@@ -66149,6 +66153,10 @@
     [
      "2026-11-27",
      4.94
+    ],
+    [
+     "2026-11-30",
+     4.93
     ]
    ],
    "real10": [
@@ -90071,6 +90079,10 @@
     [
      "2026-11-27",
      2.79
+    ],
+    [
+     "2026-11-30",
+     2.78
     ]
    ],
    "meta": [
@@ -90082,8 +90094,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS1MO",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.27
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.28
     },
     {
      "id": "DGS3MO",
@@ -90093,8 +90105,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS3MO",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.35
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.32
     },
     {
      "id": "DGS6MO",
@@ -90104,8 +90116,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS6MO",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.46
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.5
     },
     {
      "id": "DGS1",
@@ -90115,8 +90127,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS1",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.61
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.64
     },
     {
      "id": "DGS2",
@@ -90126,8 +90138,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS2",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.69
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.74
     },
     {
      "id": "DGS3",
@@ -90137,8 +90149,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS3",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.72
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.74
     },
     {
      "id": "DGS5",
@@ -90148,8 +90160,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS5",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.74
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.76
     },
     {
      "id": "DGS7",
@@ -90159,8 +90171,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS7",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.82
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.83
     },
     {
      "id": "DGS10",
@@ -90170,8 +90182,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS10",
-     "latest_obs": "2026-11-27",
-     "latest_value": 4.94
+     "latest_obs": "2026-11-30",
+     "latest_value": 4.93
     },
     {
      "id": "DGS20",
@@ -90181,8 +90193,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS20",
-     "latest_obs": "2026-11-27",
-     "latest_value": 5.36
+     "latest_obs": "2026-11-30",
+     "latest_value": 5.35
     },
     {
      "id": "DGS30",
@@ -90192,8 +90204,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DGS30",
-     "latest_obs": "2026-11-27",
-     "latest_value": 5.33
+     "latest_obs": "2026-11-30",
+     "latest_value": 5.31
     },
     {
      "id": "T10Y2Y",
@@ -90214,8 +90226,8 @@
      "source": "U.S. Department of the Treasury",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve",
      "fred_url": "https://fred.stlouisfed.org/series/DFII10",
-     "latest_obs": "2026-11-27",
-     "latest_value": 2.79
+     "latest_obs": "2026-11-30",
+     "latest_value": 2.78
     }
    ]
   },
