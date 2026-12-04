@@ -1,5 +1,5 @@
 {
- "refreshed_utc": "2026-12-03T21:58:29Z",
+ "refreshed_utc": "2026-12-04T11:25:39Z",
  "sample_start": "2000-01-01",
  "recessions": [
   [
@@ -29,7 +29,7 @@
    "direction": "Steady",
    "sahm_gap": 0.0,
    "gdp_pc_yoy": 2.04,
-   "spread_now": 0.21,
+   "spread_now": 0.22,
    "recent_inversion": false,
    "signals": [],
    "as_of": "2026-10-01"
@@ -39243,6 +39243,10 @@
     [
      "2026-12-02",
      0.21
+    ],
+    [
+     "2026-12-03",
+     0.22
     ]
    ],
    "nominal10": [
@@ -90239,8 +90243,8 @@
      "source": "U.S. Treasury yields; spread computed by FRB St. Louis",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
      "fred_url": "https://fred.stlouisfed.org/series/T10Y2Y",
-     "latest_obs": "2026-12-02",
-     "latest_value": 0.21
+     "latest_obs": "2026-12-03",
+     "latest_value": 0.22
     },
     {
      "id": "DFII10",
