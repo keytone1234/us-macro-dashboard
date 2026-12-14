@@ -1,6 +1,6 @@
 # Source verification report
 
-Run: **2026-12-14 04:55 UTC** · Dashboard refresh checked: **2026-12-14T04:55:28Z** · Result: **30/30 checks match**
+Run: **2026-12-14 10:30 UTC** · Dashboard refresh checked: **2026-12-14T10:30:21Z** · Result: **30/30 checks match**
 
 Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
 
