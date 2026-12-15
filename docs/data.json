@@ -1,5 +1,5 @@
 {
- "refreshed_utc": "2026-12-15T11:16:27Z",
+ "refreshed_utc": "2026-12-15T16:28:11Z",
  "sample_start": "2000-01-01",
  "recessions": [
   [
@@ -12190,6 +12190,10 @@
      [
       "2026-12-07",
       3.464
+     ],
+     [
+      "2026-12-14",
+      3.393
      ]
     ]
    },
@@ -12213,8 +12217,8 @@
      "source": "U.S. Energy Information Administration (EIA)",
      "source_url": "https://www.eia.gov/petroleum/gasdiesel/",
      "fred_url": "https://fred.stlouisfed.org/series/GASREGW",
-     "latest_obs": "2026-12-07",
-     "latest_value": 3.464
+     "latest_obs": "2026-12-14",
+     "latest_value": 3.393
     }
    ]
   },

@@ -1,6 +1,6 @@
 # Source verification report
 
-Run: **2026-12-15 11:16 UTC** · Dashboard refresh checked: **2026-12-15T11:16:27Z** · Result: **30/30 checks match**
+Run: **2026-12-15 16:28 UTC** · Dashboard refresh checked: **2026-12-15T16:28:11Z** · Result: **30/30 checks match**
 
 Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
 
@@ -29,7 +29,7 @@ Each row compares the latest value shown on the dashboard (retrieved via FRED) w
 | `T10Y2Y` 10-year minus 2-year Treasury spread | 2026-12-14 | 0.14 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr minus 2 Yr) | 0.14 | MATCH |
 | `DFII10` 10-year TIPS (real) yield | 2026-12-11 | 2.79 | [U.S. Treasury Daily Par Real Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 YR) | 2.79 | MATCH |
 | `HPIPONM226S` FHFA Purchase-Only House Price Index, U.S. | 2026-09-01 | 444.44 | [FHFA monthly purchase-only HPI workbook](https://www.fhfa.gov/hpi/download/monthly/hpi_po_monthly_hist.xlsx) (USA (SA)) | 444.44 | MATCH |
-| `GASREGW` Regular gasoline, U.S. retail price | 2026-12-07 | 3.464 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.464 | MATCH |
+| `GASREGW` Regular gasoline, U.S. retail price | 2026-12-14 | 3.393 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.393 | MATCH |
 | `MORTGAGE30US` 30-year fixed mortgage rate average | 2026-12-10 | 7.23 | [Freddie Mac PMMS historical weekly data](https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx) (30 yr FRM) | 7.23 | MATCH |
 | `A939RX0Q048SBEA` Real GDP per capita | 2026-07-01 | 71909.0 | [BEA NIPA flat file (Table 7.1)](https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt) (A939RX 2026Q3) | 71909.0 | MATCH |
 | `WFRBST01134` Share of net worth: Top 1% | 2026-04-01 | 32.5 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (TopPt1+RemainingTop1 2026:Q2) | 32.5 | MATCH |
