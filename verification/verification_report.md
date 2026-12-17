@@ -1,6 +1,6 @@
 # Source verification report
 
-Run: **2026-12-16 22:08 UTC** · Dashboard refresh checked: **2026-12-16T22:08:45Z** · Result: **30/30 checks match**
+Run: **2026-12-17 03:03 UTC** · Dashboard refresh checked: **2026-12-17T03:03:04Z** · Result: **30/30 checks match**
 
 Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
 
@@ -26,7 +26,7 @@ Each row compares the latest value shown on the dashboard (retrieved via FRED) w
 | `DGS10` Treasury constant maturity, 10-year | 2026-12-15 | 4.84 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr) | 4.84 | MATCH |
 | `DGS20` Treasury constant maturity, 20-year | 2026-12-15 | 5.27 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (20 Yr) | 5.27 | MATCH |
 | `DGS30` Treasury constant maturity, 30-year | 2026-12-15 | 5.24 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (30 Yr) | 5.24 | MATCH |
-| `T10Y2Y` 10-year minus 2-year Treasury spread | 2026-12-15 | 0.17 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr minus 2 Yr) | 0.17 | MATCH |
+| `T10Y2Y` 10-year minus 2-year Treasury spread | 2026-12-16 | 0.19 | [U.S. Treasury Daily Par Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 Yr minus 2 Yr) | 0.19 | MATCH |
 | `DFII10` 10-year TIPS (real) yield | 2026-12-15 | 2.77 | [U.S. Treasury Daily Par Real Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 YR) | 2.77 | MATCH |
 | `HPIPONM226S` FHFA Purchase-Only House Price Index, U.S. | 2026-09-01 | 444.44 | [FHFA monthly purchase-only HPI workbook](https://www.fhfa.gov/hpi/download/monthly/hpi_po_monthly_hist.xlsx) (USA (SA)) | 444.44 | MATCH |
 | `GASREGW` Regular gasoline, U.S. retail price | 2026-12-14 | 3.393 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.393 | MATCH |
