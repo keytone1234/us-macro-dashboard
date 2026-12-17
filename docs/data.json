@@ -1,5 +1,5 @@
 {
- "refreshed_utc": "2026-12-17T03:03:04Z",
+ "refreshed_utc": "2026-12-17T18:55:12Z",
  "sample_start": "2000-01-01",
  "recessions": [
   [
@@ -101173,6 +101173,10 @@
      [
       "2026-12-10",
       7.23
+     ],
+     [
+      "2026-12-17",
+      7.15
      ]
     ]
    },
@@ -101218,8 +101222,8 @@
      "source": "Freddie Mac Primary Mortgage Market Survey",
      "source_url": "https://www.freddiemac.com/pmms",
      "fred_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
-     "latest_obs": "2026-12-10",
-     "latest_value": 7.23
+     "latest_obs": "2026-12-17",
+     "latest_value": 7.15
     }
    ]
   },

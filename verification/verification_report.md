@@ -1,6 +1,6 @@
 # Source verification report
 
-Run: **2026-12-17 03:03 UTC** · Dashboard refresh checked: **2026-12-17T03:03:04Z** · Result: **30/30 checks match**
+Run: **2026-12-17 18:55 UTC** · Dashboard refresh checked: **2026-12-17T18:55:12Z** · Result: **30/30 checks match**
 
 Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
 
@@ -30,7 +30,7 @@ Each row compares the latest value shown on the dashboard (retrieved via FRED) w
 | `DFII10` 10-year TIPS (real) yield | 2026-12-15 | 2.77 | [U.S. Treasury Daily Par Real Yield Curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv) (10 YR) | 2.77 | MATCH |
 | `HPIPONM226S` FHFA Purchase-Only House Price Index, U.S. | 2026-09-01 | 444.44 | [FHFA monthly purchase-only HPI workbook](https://www.fhfa.gov/hpi/download/monthly/hpi_po_monthly_hist.xlsx) (USA (SA)) | 444.44 | MATCH |
 | `GASREGW` Regular gasoline, U.S. retail price | 2026-12-14 | 3.393 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.393 | MATCH |
-| `MORTGAGE30US` 30-year fixed mortgage rate average | 2026-12-10 | 7.23 | [Freddie Mac PMMS historical weekly data](https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx) (30 yr FRM) | 7.23 | MATCH |
+| `MORTGAGE30US` 30-year fixed mortgage rate average | 2026-12-17 | 7.15 | [Freddie Mac PMMS historical weekly data](https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx) (30 yr FRM) | 7.15 | MATCH |
 | `A939RX0Q048SBEA` Real GDP per capita | 2026-07-01 | 71909.0 | [BEA NIPA flat file (Table 7.1)](https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt) (A939RX 2026Q3) | 71909.0 | MATCH |
 | `WFRBST01134` Share of net worth: Top 1% | 2026-04-01 | 32.5 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (TopPt1+RemainingTop1 2026:Q2) | 32.5 | MATCH |
 | `WFRBSN09161` Share of net worth: 90th-99th percentile | 2026-04-01 | 36.4 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next9 2026:Q2) | 36.4 | MATCH |
