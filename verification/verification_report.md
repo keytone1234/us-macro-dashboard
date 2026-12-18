@@ -1,6 +1,6 @@
 # Source verification report
 
-Run: **2026-12-18 01:59 UTC** · Dashboard refresh checked: **2026-12-18T01:59:42Z** · Result: **30/30 checks match**
+Run: **2026-12-18 18:44 UTC** · Dashboard refresh checked: **2026-12-18T18:44:36Z** · Result: **26/30 checks match**
 
 Each row compares the latest value shown on the dashboard (retrieved via FRED) with the value downloaded directly from the original publisher for the same date.
 
@@ -32,9 +32,9 @@ Each row compares the latest value shown on the dashboard (retrieved via FRED) w
 | `GASREGW` Regular gasoline, U.S. retail price | 2026-12-14 | 3.393 | [EIA weekly retail gasoline prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W) (EMM_EPMR_PTE_NUS_DPG) | 3.393 | MATCH |
 | `MORTGAGE30US` 30-year fixed mortgage rate average | 2026-12-17 | 7.15 | [Freddie Mac PMMS historical weekly data](https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx) (30 yr FRM) | 7.15 | MATCH |
 | `A939RX0Q048SBEA` Real GDP per capita | 2026-07-01 | 71909.0 | [BEA NIPA flat file (Table 7.1)](https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt) (A939RX 2026Q3) | 71909.0 | MATCH |
-| `WFRBST01134` Share of net worth: Top 1% | 2026-04-01 | 32.5 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (TopPt1+RemainingTop1 2026:Q2) | 32.5 | MATCH |
-| `WFRBSN09161` Share of net worth: 90th-99th percentile | 2026-04-01 | 36.4 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next9 2026:Q2) | 36.4 | MATCH |
-| `WFRBSN40188` Share of net worth: 50th-90th percentile | 2026-04-01 | 28.8 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next40 2026:Q2) | 28.8 | MATCH |
-| `WFRBSB50215` Share of net worth: Bottom 50% | 2026-04-01 | 2.3 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Bottom50 2026:Q2) | 2.3 | MATCH |
+| `WFRBST01134` Share of net worth: Top 1% | 2026-04-01 | 32.5 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (TopPt1+RemainingTop1 2026:Q2) | 29.1 | MISMATCH |
+| `WFRBSN09161` Share of net worth: 90th-99th percentile | 2026-04-01 | 36.4 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next9 2026:Q2) | 38.7 | MISMATCH |
+| `WFRBSN40188` Share of net worth: 50th-90th percentile | 2026-04-01 | 28.8 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Next40 2026:Q2) | 29.8 | MISMATCH |
+| `WFRBSB50215` Share of net worth: Bottom 50% | 2026-04-01 | 2.3 | [Federal Reserve DFA (dfa-networth-shares.csv)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip) (Bottom50 2026:Q2) | 2.4 | MISMATCH |
 
 `USREC` (NBER recession shading) is checked by hand against the NBER business-cycle chronology; see VERIFICATION.md.
