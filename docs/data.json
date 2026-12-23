@@ -1,5 +1,5 @@
 {
- "refreshed_utc": "2026-12-23T03:04:30Z",
+ "refreshed_utc": "2026-12-23T19:48:10Z",
  "sample_start": "2000-01-01",
  "recessions": [
   [
@@ -28,7 +28,7 @@
   "growth": {
    "direction": "Steady",
    "sahm_gap": -0.03,
-   "gdp_pc_yoy": 2.04,
+   "gdp_pc_yoy": 2.03,
    "spread_now": 0.17,
    "recent_inversion": false,
    "signals": [],
@@ -104324,7 +104324,7 @@
      ],
      [
       "2026-07-01",
-      71909.0
+      71903.0
      ]
     ],
     "top1": [
@@ -106058,7 +106058,7 @@
      "source_url": "https://www.bea.gov/data/gdp/gross-domestic-product",
      "fred_url": "https://fred.stlouisfed.org/series/A939RX0Q048SBEA",
      "latest_obs": "2026-07-01",
-     "latest_value": 71909.0
+     "latest_value": 71903.0
     },
     {
      "id": "WFRBST01134",
